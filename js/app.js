@@ -3,6 +3,7 @@ var memory = [];
 var no_of_matches = 0;
 var counter = 0;
 var clock = 0;
+var interval;
 var cards = [
     {
         id: '1',
@@ -134,6 +135,10 @@ function rating() {
 
 // check if 2 cards is matched
 function is_matched(k, v) {
+    // ignore clicks on an open card, a matched card, or while two cards are showing
+    if (matched_cards.length >= 2 || memory.indexOf(k.id) !== -1 || $(k).hasClass('matched')) {
+        return;
+    }
     $('.restart').attr("disabled", false);
     counter += 1;
     if (counter == 1) {
@@ -152,6 +157,7 @@ function is_matched(k, v) {
             memory.push(k.id);
             if (matched_cards[0] == matched_cards[1]) {
                 no_of_matches += 2;
+                $('#' + memory[0] + ', #' + memory[1]).addClass('matched');
                 matched_cards = [];
                 memory = [];
                 // if all cards are flipped
